@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_waqf_swu" model="ir.actions.report">
+        <field name="name">Sertifikat Wakaf Uang (SWU - BWI)</field>
+        <field name="model">waqf.cash.receipt</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">waqf_cash.report_waqf_swu_document</field>
+        <field name="report_file">waqf_cash.report_waqf_swu_document</field>
+        <field name="print_report_name">'SWU_' + (object.swu_number or object.name).replace('/', '_')</field>
+        <field name="binding_model_id" ref="model_waqf_cash_receipt"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

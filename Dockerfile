@@ -1,13 +1,14 @@
 # ==============================================================================
-# DOCKERFILE - ODOO 19.0 PRODUCTION FOR ERP WAKAF FWP
-# Forum Wakaf Produktif (FWP) - Standar PSAK 112 & LSP BWI
+# DOCKERFILE - ODOO 20 / 19 / 18 LTS PRODUCTION FOR ERP WAKAF
+# Inisiatif Bersama: Amal Produktif, FWP & Asosiasi Nazhir Indonesia (ANI)
+# Standar Akuntansi PSAK 412 (PSAK 112) & LSP BWI
 # ==============================================================================
-# Base image resmi Odoo 19.0
+# Base image resmi Odoo (default 19.0, mendukung 20.0 / 18.0)
 ARG ODOO_BASE_IMAGE=odoo:19.0
 FROM ${ODOO_BASE_IMAGE}
 
-LABEL maintainer="Forum Wakaf Produktif (FWP) <info@fwp.or.id>"
-LABEL description="Odoo 19.0 Community Edition dengan dependensi akuntansi PSAK 112, QR Code Wakaf, dan ekspor laporan keuangan"
+LABEL maintainer="Amal Produktif, FWP & ANI <dev@fwp.or.id>"
+LABEL description="Odoo 20/19/18 LTS Community Edition dengan dependensi akuntansi PSAK 412 (112), QR Code Wakaf, dan ekspor laporan keuangan"
 
 USER root
 
@@ -37,7 +38,7 @@ RUN pip3 install --no-cache-dir --break-system-packages \
     phonenumbers
 
 # Buat direktori kustom addons jika belum ada
-RUN mkdir -p /mnt/extra-addons && chown -R odoo:odoo /mnt/extra-addons
+RUN mkdir -p /mnt/extra-addons /mnt/waqf-addons && chown -R odoo:odoo /mnt/extra-addons /mnt/waqf-addons
 
 # Kembalikan user ke non-root 'odoo' demi keamanan
 USER odoo

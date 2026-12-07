@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_waqf_property_lease" model="ir.actions.report">
+        <field name="name">Ringkasan Kontrak Ijarah / Sewa Wakaf</field>
+        <field name="model">waqf.property.lease</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">waqf_property.report_waqf_property_lease_document</field>
+        <field name="report_file">waqf_property.report_waqf_property_lease_document</field>
+        <field name="print_report_name">'Kontrak_Ijarah_' + (object.contract_number or object.name).replace('/', '_')</field>
+        <field name="binding_model_id" ref="model_waqf_property_lease"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

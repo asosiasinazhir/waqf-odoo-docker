@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_pledge_form_asset_mgmt" model="ir.ui.view">
+        <field name="name">waqf.pledge.form.asset.management</field>
+        <field name="model">waqf.pledge</field>
+        <field name="inherit_id" ref="waqf_core.view_waqf_pledge_form"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <button name="action_create_waqf_asset"
+                        type="object"
+                        string="Daftarkan Aset Fisik"
+                        class="btn-primary"
+                        invisible="state != 'issued' or waqf_category == 'movable_cash'"
+                        groups="waqf_core.group_waqf_user,waqf_core.group_waqf_manager"/>
+            </field>
+            <div name="button_box" position="inside">
+                <button name="action_view_assets"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-building"
+                        invisible="asset_count == 0">
+                    <field name="asset_count" widget="statinfo" string="Aset Fisik"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -80,6 +80,7 @@
                         <group string="Program &amp; Penerima Manfaat">
                             <field name="program_id" readonly="state in ('approved', 'disbursed')"/>
                             <field name="beneficiary_id" readonly="state in ('approved', 'disbursed')"/>
+                            <field name="pledge_id" readonly="state in ('approved', 'disbursed')"/>
                             <field name="sector"/>
                             <field name="receipt_recipient_name" readonly="state == 'disbursed'"/>
                         </group>
@@ -159,7 +160,7 @@
                 <filter string="Tunai Langsung" name="filter_cash" domain="[('disbursement_method', '=', 'cash')]"/>
                 <filter string="Natura / Barang" name="filter_goods" domain="[('disbursement_method', '=', 'goods')]"/>
 
-                <group expand="0" string="Kelompokkan Berdasarkan">
+                <group name="group_by">
                     <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Program Penyaluran" name="group_program" context="{'group_by': 'program_id'}"/>
                     <filter string="Mauquf 'Alaih" name="group_beneficiary" context="{'group_by': 'beneficiary_id'}"/>

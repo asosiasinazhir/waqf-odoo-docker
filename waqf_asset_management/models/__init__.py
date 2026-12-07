@@ -3,3 +3,4 @@
 
 from . import waqf_asset
 from . import waqf_asset_inspection
+from . import waqf_pledge

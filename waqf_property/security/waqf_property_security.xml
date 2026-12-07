@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="waqf_property_lease_comp_rule" model="ir.rule">
+        <field name="name">Waqf Property Lease Multi-Company</field>
+        <field name="model_id" ref="model_waqf_property_lease"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="waqf_property_billing_comp_rule" model="ir.rule">
+        <field name="name">Waqf Property Billing Multi-Company</field>
+        <field name="model_id" ref="model_waqf_property_billing"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="waqf_property_maintenance_comp_rule" model="ir.rule">
+        <field name="name">Waqf Property Maintenance Multi-Company</field>
+        <field name="model_id" ref="model_waqf_property_maintenance"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

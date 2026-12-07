@@ -38,11 +38,25 @@ class AccountMove(models.Model):
             if move.state != "posted":
                 continue
 
-            # Deteksi debit pada akun Aset Neto Terikat Permanen
+            # Deteksi debit pada akun Aset Neto Terikat Permanen / Penerimaan Wakaf Permanen
+            # Catatan: Akun aset fisik seperti Tanah (130100) atau Bangunan (130200) tidak diblokir
+            # saat transaksi pembelian/perolehan aset wakaf produktif.
             debit_permanent_lines = move.line_ids.filtered(
                 lambda l: (
-                    l.account_id.waqf_net_asset_type == "permanent"
-                    or l.account_id.psak112_category == "net_asset_permanent"
+                    l.account_id.psak112_category in (
+                        "net_asset_permanent",
+                        "receipt_waqf_cash_permanent",
+                        "receipt_waqf_noncash",
+                    )
+                    or (
+                        l.account_id.waqf_net_asset_type == "permanent"
+                        and l.account_id.account_type in (
+                            "equity",
+                            "equity_unaffected",
+                            "income",
+                            "income_other",
+                        )
+                    )
                 ) and l.debit > 0
             )
 

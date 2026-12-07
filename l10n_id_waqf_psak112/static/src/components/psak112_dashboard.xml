@@ -334,8 +334,12 @@
                                     <td class="text-end text-danger">(<t t-esc="state.reportData.kas_salur ? state.reportData.kas_salur.fmt : 'Rp 0'"/>)</td>
                                 </tr>
                                 <tr>
-                                    <td class="ps-4">Kas Dibayarkan untuk Hak Nazhir &amp; Operasional</td>
+                                    <td class="ps-4">Kas Dibayarkan untuk Hak Imbalan Nazhir</td>
                                     <td class="text-end text-danger">(<t t-esc="state.reportData.kas_hak_nazhir ? state.reportData.kas_hak_nazhir.fmt : 'Rp 0'"/>)</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4">Kas Dibayarkan untuk Operasional &amp; Pemeliharaan Aset</td>
+                                    <td class="text-end text-danger">(<t t-esc="state.reportData.kas_beban_kelola ? state.reportData.kas_beban_kelola.fmt : 'Rp 0'"/>)</td>
                                 </tr>
                                 <tr class="fw-bold">
                                     <td>Arus Kas Bersih dari Aktivitas Operasi</td>

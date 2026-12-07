@@ -1,6 +1,8 @@
 # Copyright 2026 Forum Wakaf Produktif (FWP / fwp.or.id)
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 
+from datetime import timedelta
+
 from odoo import api, fields, models, _
 
 
@@ -169,7 +171,7 @@ class WaqfPsak112ReportWizard(models.TransientModel):
             arus_kas_wakaf = kas_terima_permanen + kas_terima_temporer
             kenaikan_bersih_kas = arus_kas_operasi + arus_kas_wakaf
 
-            saldo_awal_kas = self._get_category_balance("asset_cash_waqf", self.date_from)
+            saldo_awal_kas = self._get_category_balance("asset_cash_waqf", self.date_from - timedelta(days=1))
             saldo_akhir_kas = saldo_awal_kas + kenaikan_bersih_kas
 
             data["cash_flow"] = {
@@ -211,11 +213,12 @@ class WaqfPsak112ReportWizard(models.TransientModel):
 
         # Hitung KPI Utama
         kas = wizard._get_category_balance("asset_cash_waqf", d_to)
+        piutang = wizard._get_category_balance("asset_receivable", d_to)
         inv = wizard._get_category_balance("asset_investment", d_to)
         tanah = wizard._get_category_balance("asset_land", d_to)
         bld = wizard._get_category_balance("asset_building", d_to)
         dep = wizard._get_category_balance("asset_accum_depr", d_to)
-        total_aset = kas + inv + tanah + bld - abs(dep)
+        total_aset = kas + piutang + inv + tanah + bld - abs(dep)
 
         net_perm = wizard._get_category_balance("net_asset_permanent", d_to)
         net_temp = wizard._get_category_balance("net_asset_temporary", d_to)

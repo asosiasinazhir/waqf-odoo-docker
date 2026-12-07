@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_waqf_cash_receipt_user,waqf.cash.receipt.user,model_waqf_cash_receipt,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_cash_receipt_manager,waqf.cash.receipt.manager,model_waqf_cash_receipt,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_cash_placement_user,waqf.cash.placement.user,model_waqf_cash_placement,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_cash_placement_manager,waqf.cash.placement.manager,model_waqf_cash_placement,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_cash_yield_user,waqf.cash.yield.user,model_waqf_cash_yield,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_cash_yield_manager,waqf.cash.yield.manager,model_waqf_cash_yield,waqf_core.group_waqf_manager,1,1,1,1

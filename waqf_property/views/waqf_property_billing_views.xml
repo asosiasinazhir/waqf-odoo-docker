@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_property_billing_list" model="ir.ui.view">
+        <field name="name">waqf.property.billing.list</field>
+        <field name="model">waqf.property.billing</field>
+        <field name="arch" type="xml">
+            <list string="Tagihan Sewa Properti Wakaf">
+                <field name="name"/>
+                <field name="lease_id"/>
+                <field name="asset_id"/>
+                <field name="tenant_id"/>
+                <field name="period_label"/>
+                <field name="date_due"/>
+                <field name="date_paid"/>
+                <field name="amount" widget="monetary" sum="Total Tagihan"/>
+                <field name="state" widget="badge"
+                       decoration-muted="state == 'draft'"
+                       decoration-info="state == 'invoiced'"
+                       decoration-success="state == 'paid'"
+                       decoration-danger="state == 'cancel'"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_property_billing_form" model="ir.ui.view">
+        <field name="name">waqf.property.billing.form</field>
+        <field name="model">waqf.property.billing</field>
+        <field name="arch" type="xml">
+            <form string="Tagihan Sewa Properti">
+                <header>
+                    <button name="action_invoice" string="Terbitkan Tagihan"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_mark_paid" string="Catat Lunas &amp; Posting PSAK 412"
+                            type="object" class="oe_highlight"
+                            invisible="state not in ('draft', 'invoiced')"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_cancel" string="Batalkan"
+                            type="object"
+                            invisible="state in ('paid', 'cancel')"/>
+                    <button name="action_draft" string="Kembalikan ke Draf"
+                            type="object"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,invoiced,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-book"
+                                invisible="not move_id">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Entri Jurnal</span>
+                                <span class="o_stat_value">PSAK 412</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Tagihan"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Kontrak &amp; Mitra">
+                            <field name="lease_id" readonly="state == 'paid'"/>
+                            <field name="asset_id"/>
+                            <field name="tenant_id"/>
+                            <field name="period_label"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Jadwal &amp; Nominal">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_due" readonly="state == 'paid'"/>
+                            <field name="date_paid" readonly="state == 'paid'"/>
+                            <field name="amount" widget="monetary" readonly="state == 'paid'"/>
+                            <field name="move_id" invisible="not move_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_waqf_property_billing_search" model="ir.ui.view">
+        <field name="name">waqf.property.billing.search</field>
+        <field name="model">waqf.property.billing</field>
+        <field name="arch" type="xml">
+            <search string="Cari Tagihan Sewa">
+                <field name="name"/>
+                <field name="lease_id"/>
+                <field name="asset_id"/>
+                <field name="tenant_id"/>
+                <filter string="Menunggu Pembayaran" name="filter_invoiced" domain="[('state', '=', 'invoiced')]"/>
+                <filter string="Lunas" name="filter_paid" domain="[('state', '=', 'paid')]"/>
+                <group name="group_by">
+                    <filter string="Kontrak" name="group_lease" context="{'group_by': 'lease_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Jatuh Tempo" name="group_due" context="{'group_by': 'date_due:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_waqf_property_billing" model="ir.actions.act_window">
+        <field name="name">Tagihan &amp; Realisasi Sewa</field>
+        <field name="res_model">waqf.property.billing</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_waqf_property_billing_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum Ada Tagihan Sewa Properti
+            </p>
+            <p>
+                Terbitkan tagihan dari kontrak sewa aktif dan akui pelunasannya ke pendapatan hasil pengelolaan wakaf PSAK 412.
+            </p>
+        </field>
+    </record>
+</odoo>

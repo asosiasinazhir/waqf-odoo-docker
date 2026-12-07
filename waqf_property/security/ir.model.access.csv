@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_waqf_property_lease_user,waqf.property.lease.user,model_waqf_property_lease,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_property_lease_manager,waqf.property.lease.manager,model_waqf_property_lease,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_property_billing_user,waqf.property.billing.user,model_waqf_property_billing,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_property_billing_manager,waqf.property.billing.manager,model_waqf_property_billing,waqf_core.group_waqf_manager,1,1,1,1
+access_waqf_property_maintenance_user,waqf.property.maintenance.user,model_waqf_property_maintenance,waqf_core.group_waqf_user,1,1,1,0
+access_waqf_property_maintenance_manager,waqf.property.maintenance.manager,model_waqf_property_maintenance,waqf_core.group_waqf_manager,1,1,1,1

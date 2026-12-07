@@ -1,11 +1,11 @@
 [options]
 ; ==============================================================================
-; KONFIGURASI PRODUKSI ODOO 19 / 18 LTS / 17 - AMAL PRODUKTIF, FWP & ANI
+; KONFIGURASI PRODUKSI ODOO 20 / 19 / 18 LTS / 17 - AMAL PRODUKTIF, FWP & ANI
 ; Disesuaikan untuk ERP Wakaf Standar PSAK 412 (PSAK 112) & LSP BWI
 ; ==============================================================================
 
 ; --- Direktori Addons & Data ---
-addons_path = /mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons
+addons_path = /mnt/extra-addons,/mnt/waqf-addons,/usr/lib/python3/dist-packages/odoo/addons
 data_dir = /var/lib/odoo
 
 ; --- Keamanan & Master Password ---
@@ -13,7 +13,7 @@ data_dir = /var/lib/odoo
 admin_passwd = ${ADMIN_PASSWORD}
 
 ; Sembunyikan pemilih database dari publik demi keamanan (True saat inisiasi, False di produksi)
-list_db = False
+list_db = ${LIST_DB}
 
 ; Aktifkan proxy mode agar Odoo mematuhi header X-Forwarded-* dari Reverse Proxy (Caddy/Nginx)
 proxy_mode = True

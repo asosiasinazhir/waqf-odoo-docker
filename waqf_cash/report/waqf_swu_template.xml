@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_waqf_swu_document">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page" style="font-family: 'Times New Roman', Times, serif; color: #1f2937; padding: 24px; border: 4px double #065f46; border-radius: 8px;">
+                    <div class="text-center mb-4">
+                        <div style="font-size: 22px; font-weight: bold; color: #065f46;">
+                            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                        </div>
+                        <h2 style="font-weight: bold; text-transform: uppercase; color: #065f46; letter-spacing: 1px; margin: 10px 0 4px;">
+                            SERTIFIKAT WAKAF UANG (SWU)
+                        </h2>
+                        <div style="font-size: 13px; font-weight: bold;">
+                            Nomor SWU: <span t-esc="o.swu_number or o.name"/> | Registrasi: <span t-field="o.name"/>
+                        </div>
+                        <div style="font-size: 11px; color: #4b5563;">
+                            Standar Penerimaan Wakaf Uang Nasional (UU No. 41/2004 &amp; PSAK 412)
+                        </div>
+                        <hr style="border-top: 2px solid #065f46; margin-top: 12px;"/>
+                    </div>
+
+                    <table class="table table-sm table-bordered" style="font-size: 12px;">
+                        <tbody>
+                            <tr style="background-color: #ecfdf5;">
+                                <th colspan="2" style="color: #065f46;">I. IDENTITAS WAKIF &amp; LKS-PWU</th>
+                            </tr>
+                            <tr>
+                                <td style="width: 35%; font-weight: bold;">Nama Wakif</td>
+                                <td><span t-field="o.partner_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Tanggal Penerimaan</td>
+                                <td><span t-field="o.date" t-options='{"format": "dd MMMM yyyy"}'/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">LKS-PWU Penerima</td>
+                                <td><span t-esc="o.lks_pwu_name or o.journal_id.name or '-'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Entitas Nazhir</td>
+                                <td><span t-field="o.company_id.name"/></td>
+                            </tr>
+
+                            <tr style="background-color: #ecfdf5;">
+                                <th colspan="2" style="color: #065f46;">II. RINCIAN POKOK WAKAF UANG (UTUH 100%)</th>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Sifat Jangka Waktu</td>
+                                <td>
+                                    <t t-if="o.waqf_nature == 'perpetual'">Abadi / Muabbad (Permanen)</t>
+                                    <t t-else="">Berjangka / Muaqqat (<span t-esc="o.period_years"/> Tahun)</t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Nominal Pokok Wakaf (Bruto 100%)</td>
+                                <td style="font-weight: bold; font-size: 14px; color: #065f46;">
+                                    <span t-field="o.amount_gross" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                </td>
+                            </tr>
+                            <tr t-if="o.mdr_fee_amount &gt; 0">
+                                <td style="font-weight: bold;">Subsidi Biaya MDR (Ditanggung Nazhir)</td>
+                                <td>
+                                    <span t-field="o.mdr_fee_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    (Pokok Wakaf tetap tercatat utuh 100%)
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="row text-center mt-5" style="font-size: 11px;">
+                        <div class="col-6">
+                            <div>Wakif,</div>
+                            <div style="height: 55px;"/>
+                            <div><u><span t-field="o.partner_id.name"/></u></div>
+                        </div>
+                        <div class="col-6">
+                            <div>Pimpinan Nazhir,</div>
+                            <div style="height: 55px;"/>
+                            <div><u><span t-field="o.company_id.name"/></u></div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

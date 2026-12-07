@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_pledge_form_psak112" model="ir.ui.view">
+        <field name="name">waqf.pledge.form.psak112</field>
+        <field name="model">waqf.pledge</field>
+        <field name="inherit_id" ref="waqf_core.view_waqf_pledge_form"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <button name="action_create_psak112_receipt_move"
+                        type="object"
+                        string="Buat Jurnal Penerimaan PSAK 412"
+                        class="oe_highlight btn-success"
+                        invisible="state != 'issued' or receipt_move_id"
+                        groups="waqf_core.group_waqf_manager"/>
+            </field>
+            <div name="button_box" position="inside">
+                <button name="action_view_moves"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-book"
+                        invisible="move_count == 0">
+                    <field name="move_count" widget="statinfo" string="Jurnal PSAK 412"/>
+                </button>
+            </div>
+            <field name="total_asset_value" position="after">
+                <field name="receipt_journal_id" readonly="bool(receipt_move_id)"/>
+                <field name="receipt_move_id" invisible="not receipt_move_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -31,6 +31,13 @@ class WaqfDistribution(models.Model):
         required=True,
         tracking=True,
     )
+    pledge_id = fields.Many2one(
+        comodel_name="waqf.pledge",
+        string="Rujukan AIW (Opsional)",
+        domain="[('state', '=', 'issued')]",
+        tracking=True,
+        help="Opsional: Hubungkan penyaluran dengan AIW wakaf terikat peruntukan khusus.",
+    )
     sector = fields.Selection(
         related="program_id.sector",
         string="Sektor Peruntukan",
@@ -162,13 +169,17 @@ class WaqfDistribution(models.Model):
         if self.program_id and self.program_id.default_expense_account_id:
             self.expense_account_id = self.program_id.default_expense_account_id
         elif not self.expense_account_id:
-            dist_account = self.env["account.account"].search(
-                [
-                    ("psak112_category", "=", "expense_distribution"),
-                    ("company_id", "=", self.company_id.id),
-                ],
-                limit=1,
-            )
+            account_model = self.env["account.account"]
+            domain = [("psak112_category", "=", "expense_distribution")]
+            if "company_ids" in account_model._fields:
+                domain.append(("company_ids", "in", [self.company_id.id]))
+            else:
+                domain.append(("company_id", "=", self.company_id.id))
+            dist_account = account_model.search(domain, limit=1)
+            if not dist_account:
+                dist_account = account_model.search(
+                    [("psak112_category", "=", "expense_distribution")], limit=1
+                )
             if dist_account:
                 self.expense_account_id = dist_account
 
@@ -233,6 +244,12 @@ class WaqfDistribution(models.Model):
                     f"Jurnal '{record.journal_id.name}' belum memiliki Akun Default. "
                     "Silakan lengkapi konfigurasi akun pada Jurnal Kas/Bank terlebih dahulu."
                 )
+            if credit_account.waqf_net_asset_type == "permanent":
+                raise ValidationError(
+                    "PELANGGARAN SYARIAH PSAK 412 & UU NO. 41/2004!\n"
+                    "Jurnal Kas/Bank penyaluran tidak boleh menggunakan akun Pokok Wakaf Abadi "
+                    "(Aset Neto Terikat Permanen) sebagai sumber kas."
+                )
 
             # Create accounting entry (account.move)
             move_vals = {
@@ -241,6 +258,7 @@ class WaqfDistribution(models.Model):
                 "ref": f"Penyaluran Manfaat: {record.name} - {record.beneficiary_id.name}",
                 "move_type": "entry",
                 "company_id": record.company_id.id,
+                "waqf_pledge_id": record.pledge_id.id,
                 "line_ids": [
                     (
                         0,

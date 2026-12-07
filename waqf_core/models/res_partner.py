@@ -78,7 +78,7 @@ class ResPartner(models.Model):
         currency_field="currency_id",
     )
 
-    @api.constrains("nik")
+    @api.constrains("nik", "is_wakif", "wakif_type")
     def _check_nik_format(self):
         for partner in self:
             if partner.is_wakif and partner.wakif_type == "individual" and partner.nik:

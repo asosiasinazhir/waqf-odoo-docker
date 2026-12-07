@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Akun Tambahan Wakaf Uang & Portofolio Syariah (PSAK 412) -->
+    <record id="account_1202_mudharabah_deposit" model="account.account">
+        <field name="name">Penempatan Deposito Mudharabah &amp; Sukuk Wakaf</field>
+        <field name="code">120200</field>
+        <field name="account_type">asset_non_current</field>
+        <field name="is_waqf_account">True</field>
+        <field name="waqf_net_asset_type">none</field>
+        <field name="psak112_category">asset_investment</field>
+    </record>
+
+    <record id="account_5202_mdr_subsidy" model="account.account">
+        <field name="name">Subsidi Talangan Biaya MDR Payment Gateway Wakaf</field>
+        <field name="code">520200</field>
+        <field name="account_type">expense</field>
+        <field name="is_waqf_account">True</field>
+        <field name="waqf_net_asset_type">unrestricted</field>
+        <field name="psak112_category">expense_management</field>
+    </record>
+</odoo>

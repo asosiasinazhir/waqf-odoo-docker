@@ -1,5 +1,8 @@
 # Environment & Credentials
 .env
+*.secret
+token.json
+*.token.json
 
 # Backups & Dumps
 backups/*.tar.gz
@@ -12,6 +15,8 @@ backups/temp/
 odoo-data/
 postgres-data/
 /waqf-odoo-modules/
+/gdrive_sync_auto/
+/.cache/
 
 # Caddy Local State (if mounted locally)
 caddy_data/

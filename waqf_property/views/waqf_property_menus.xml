@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_waqf_property_root"
+              name="Properti Produktif"
+              parent="waqf_core.menu_waqf_root"
+              sequence="35"/>
+
+    <menuitem id="menu_waqf_property_lease"
+              name="Kontrak Sewa / Ijarah"
+              parent="menu_waqf_property_root"
+              action="action_waqf_property_lease"
+              sequence="10"/>
+
+    <menuitem id="menu_waqf_property_billing"
+              name="Tagihan Sewa"
+              parent="menu_waqf_property_root"
+              action="action_waqf_property_billing"
+              sequence="20"/>
+
+    <menuitem id="menu_waqf_property_maintenance"
+              name="Pemeliharaan Aset"
+              parent="menu_waqf_property_root"
+              action="action_waqf_property_maintenance"
+              sequence="30"/>
+</odoo>

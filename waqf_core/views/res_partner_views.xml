@@ -19,17 +19,17 @@
 
             <!-- Page for Waqif Details in Notebook -->
             <notebook position="inside">
-                <page string="Profil Wakif &amp; KYC" name="waqf_profile" invisible="not is_wakif">
+                <page string="Profil Wakif &amp; KYC" name="waqf_profile">
                     <group>
                         <group string="Klasifikasi &amp; Identitas">
                             <field name="is_wakif"/>
-                            <field name="wakif_type" required="is_wakif"/>
-                            <field name="nik" invisible="wakif_type != 'individual'"/>
-                            <field name="nib" invisible="wakif_type != 'institution'"/>
-                            <field name="npwp"/>
-                            <field name="total_waqf_amount" widget="monetary"/>
+                            <field name="wakif_type" required="is_wakif" invisible="not is_wakif"/>
+                            <field name="nik" invisible="not is_wakif or wakif_type != 'individual'"/>
+                            <field name="nib" invisible="not is_wakif or wakif_type != 'institution'"/>
+                            <field name="npwp" invisible="not is_wakif"/>
+                            <field name="total_waqf_amount" widget="monetary" invisible="not is_wakif"/>
                         </group>
-                        <group string="Kepatuhan KYC (SKKNI BWI)">
+                        <group string="Kepatuhan KYC (SKKNI BWI)" invisible="not is_wakif">
                             <field name="kyc_status" widget="badge"
                                    decoration-success="kyc_status == 'verified'"
                                    decoration-warning="kyc_status == 'unverified'"
@@ -39,7 +39,7 @@
                             <field name="kyc_notes"/>
                         </group>
                     </group>
-                    <div class="mt-2" groups="waqf_core.group_waqf_legal,waqf_core.group_waqf_manager">
+                    <div class="mt-2" invisible="not is_wakif" groups="waqf_core.group_waqf_legal,waqf_core.group_waqf_manager">
                         <button name="action_verify_kyc"
                                 type="object"
                                 string="Verifikasi KYC Valid"

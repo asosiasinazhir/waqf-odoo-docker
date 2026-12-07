@@ -4,7 +4,7 @@
 {
     "name": "Penjagaan Aset Wakaf - Manajemen Tanah, Bangunan & Sertifikasi BPN",
     "summary": "Inventarisasi Tanah & Bangunan, Sertifikasi BPN, Tapal Batas Persil, Asuransi Syariah, dan Log Inspeksi Rutin",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Accounting/Localizations",
     "author": "Amal Produktif, Forum Wakaf Produktif (FWP), Asosiasi Nazhir Indonesia (ANI), Odoo Community Association (OCA)",
     "website": "https://amalproduktif.or.id, https://fwp.or.id, https://ani.or.id",
@@ -23,8 +23,12 @@
         "data/ir_sequence_data.xml",
         "views/waqf_asset_views.xml",
         "views/waqf_asset_inspection_views.xml",
+        "views/waqf_pledge_views.xml",
         "views/waqf_asset_menus.xml",
         "report/waqf_asset_template.xml",
         "report/waqf_asset_reports.xml",
+    ],
+    "images": [
+        "static/description/icon.png",
     ],
 }

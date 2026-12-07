@@ -30,7 +30,7 @@
     }
 
     # --------------------------------------------------------------------------
-    # 1. Routing WebSocket Odoo 17 (Port 8072 - gevent/longpolling)
+    # 1. Routing WebSocket Odoo 20 / 19 / 18 LTS / 17 (Port 8072 - gevent)
     # Penting agar chat langsung (discuss), notifikasi real-time tidak putus
     # --------------------------------------------------------------------------
     handle /websocket* {
@@ -44,7 +44,7 @@
 
     # --------------------------------------------------------------------------
     # 2. Routing Trafik Web Standar Odoo (Port 8069)
-    # Dilengkapi timeout 3600 detik untuk laporan akuntansi PSAK 112 yang berat
+    # Dilengkapi timeout 3600 detik untuk laporan akuntansi PSAK 412 (112) yang berat
     # --------------------------------------------------------------------------
     handle {
         reverse_proxy web:8069 {

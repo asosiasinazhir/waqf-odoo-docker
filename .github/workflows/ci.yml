@@ -1,10 +1,10 @@
-name: OCA & Python Linting CI
+name: OCA, Odoo 19/20 & Docker CI
 
 on:
   push:
-    branches: [ "19.0", "18.0", "17.0" ]
+    branches: [ "20.0", "19.0", "18.0", "17.0", "main" ]
   pull_request:
-    branches: [ "19.0", "18.0", "17.0" ]
+    branches: [ "20.0", "19.0", "18.0", "17.0", "main" ]
 
 jobs:
   lint-and-validate:
@@ -18,37 +18,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate XML Syntax
-        run: |
-          python3 -c "
-          import xml.etree.ElementTree as ET
-          import glob
-          xml_files = sorted(glob.glob('**/*.xml', recursive=True))
-          print(f'Checking {len(xml_files)} XML files...')
-          for f in xml_files:
-              try:
-                  ET.parse(f)
-              except Exception as e:
-                  print(f'ERROR parsing {f}: {e}')
-                  exit(1)
-          print('All XML files are valid.')
-          "
+      - name: Run Repository Validator (6 Modules, XML, Python, Manifests, CSV, Docker)
+        run: python3 scripts/validate_repo.py
 
-      - name: Compile Python Files
-        run: |
-          python3 -m py_compile waqf_core/*.py waqf_core/models/*.py
-          python3 -m py_compile l10n_id_waqf_psak112/*.py l10n_id_waqf_psak112/models/*.py
-          echo "All Python files compiled successfully."
+      - name: Validate Shell Script Syntax
+        run: bash -n init-setup.sh scripts/*.sh
 
-      - name: Check Manifest Integrity
-        run: |
-          python3 -c "
-          import ast
-          for manifest_path in ['waqf_core/__manifest__.py', 'l10n_id_waqf_psak112/__manifest__.py']:
-              with open(manifest_path) as f:
-                  m = ast.literal_eval(f.read())
-                  assert m.get('name'), f'Missing name in {manifest_path}'
-                  assert m.get('license') == 'LGPL-3', f'License must be LGPL-3 in {manifest_path}'
-                  assert m.get('installable') is True, f'Must be installable in {manifest_path}'
-                  print(f'Valid manifest: {m[\"name\"]} (v{m[\"version\"]})')
-          "
+      - name: Validate Docker Compose Configuration
+        env:
+          POSTGRES_PASSWORD: ci_dummy_password
+          ADMIN_PASSWORD: ci_dummy_admin_password
+        run: docker compose -f docker-compose.yml config -q

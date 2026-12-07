@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_waqf_property_lease" model="ir.sequence">
+        <field name="name">Nomor Kontrak Sewa Ijarah Wakaf</field>
+        <field name="code">waqf.property.lease</field>
+        <field name="prefix">IJR-WQF/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_waqf_property_billing" model="ir.sequence">
+        <field name="name">Nomor Tagihan Sewa Properti Wakaf</field>
+        <field name="code">waqf.property.billing</field>
+        <field name="prefix">BIL-WQF/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_waqf_property_maintenance" model="ir.sequence">
+        <field name="name">Nomor Perintah Pemeliharaan Aset Wakaf</field>
+        <field name="code">waqf.property.maintenance</field>
+        <field name="prefix">MNT-WQF/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

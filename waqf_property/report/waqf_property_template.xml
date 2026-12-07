@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_waqf_property_lease_document">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page" style="font-family: 'Times New Roman', Times, serif; color: #1f2937; padding: 24px; border: 3px solid #1e3a8a; border-radius: 6px;">
+                    <div class="text-center mb-4">
+                        <h3 style="font-weight: bold; color: #1e3a8a; text-transform: uppercase; margin-bottom: 4px;">
+                            RINGKASAN AKAD PEMANFAATAN ASET WAKAF PRODUKTIF
+                        </h3>
+                        <div style="font-size: 13px; font-weight: bold;">
+                            Nomor Kontrak: <span t-field="o.name"/>
+                            <t t-if="o.contract_number"> | Akta: <span t-field="o.contract_number"/></t>
+                        </div>
+                        <div style="font-size: 11px; color: #4b5563;">
+                            Entitas Nazhir: <span t-field="o.company_id.name"/>
+                        </div>
+                        <hr style="border-top: 2px solid #1e3a8a; margin-top: 10px;"/>
+                    </div>
+
+                    <table class="table table-sm table-bordered" style="font-size: 12px;">
+                        <tbody>
+                            <tr style="background-color: #eff6ff;">
+                                <th colspan="2" style="color: #1e3a8a;">I. OBJEK WAKAF &amp; PARA PIHAK</th>
+                            </tr>
+                            <tr>
+                                <td style="width: 35%; font-weight: bold;">Aset Wakaf</td>
+                                <td><span t-field="o.asset_id.name"/> (<span t-field="o.asset_id.code"/>)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Mitra / Penyewa (Musta'jir)</td>
+                                <td><span t-field="o.tenant_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Jenis Akad Syariah</td>
+                                <td><span t-field="o.contract_type"/></td>
+                            </tr>
+
+                            <tr style="background-color: #eff6ff;">
+                                <th colspan="2" style="color: #1e3a8a;">II. KETENTUAN SEWA &amp; PERIODE</th>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Periode Kontrak</td>
+                                <td>
+                                    <span t-field="o.date_start" t-options='{"format": "dd MMM yyyy"}'/> s/d
+                                    <span t-field="o.date_end" t-options='{"format": "dd MMM yyyy"}'/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Jadwal Pembayaran</td>
+                                <td><span t-field="o.payment_schedule"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Nilai Sewa per Termin</td>
+                                <td style="font-weight: bold;">
+                                    <span t-field="o.rent_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Total Tertagih (Lunas)</td>
+                                <td>
+                                    <span t-field="o.total_collected" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="row text-center mt-5" style="font-size: 11px;">
+                        <div class="col-6">
+                            <div>Pihak Pengelola (Nazhir),</div>
+                            <div style="height: 55px;"/>
+                            <div><u><span t-field="o.company_id.name"/></u></div>
+                        </div>
+                        <div class="col-6">
+                            <div>Pihak Penyewa / Mitra,</div>
+                            <div style="height: 55px;"/>
+                            <div><u><span t-field="o.tenant_id.name"/></u></div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

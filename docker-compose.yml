@@ -2,6 +2,7 @@
 # WAQF ODOO DOCKER COMPOSE CONFIGURATION
 # Inisiatif Bersama: Amal Produktif, FWP & Asosiasi Nazhir Indonesia (ANI)
 # Sistem ERP Wakaf Berstandar PSAK 412 (PSAK 112) & LSP BWI
+# Arsitektur 3-Tier: Caddy 2 (Proxy) -> Odoo 20/19/18 LTS/17 -> PostgreSQL 17/16
 # ==============================================================================
 
 services:
@@ -14,11 +15,15 @@ services:
     restart: unless-stopped
     command: >
       postgres
-      -c shared_buffers=256MB
-      -c effective_cache_size=768MB
-      -c maintenance_work_mem=64MB
-      -c work_mem=16MB
-      -c max_connections=100
+      -c shared_buffers=${POSTGRES_SHARED_BUFFERS:-256MB}
+      -c effective_cache_size=${POSTGRES_EFFECTIVE_CACHE_SIZE:-768MB}
+      -c maintenance_work_mem=${POSTGRES_MAINTENANCE_WORK_MEM:-64MB}
+      -c work_mem=${POSTGRES_WORK_MEM:-16MB}
+      -c max_connections=${POSTGRES_MAX_CONNECTIONS:-100}
+      -c checkpoint_completion_target=0.9
+      -c wal_buffers=16MB
+      -c default_statistics_target=100
+      -c random_page_cost=1.1
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-postgres}
       POSTGRES_USER: ${POSTGRES_USER:-odoo}
@@ -36,15 +41,17 @@ services:
       start_period: 10s
 
   # ----------------------------------------------------------------------------
-  # 2. WEB SERVICE (Odoo 19.0 Community Edition / Custom Build)
+  # 2. WEB SERVICE (Odoo 20 / 19 / 18 LTS / 17 Community Edition)
   # ----------------------------------------------------------------------------
   web:
     image: ${ODOO_IMAGE:-odoo:19.0}
-    # Jika ingin melakukan build lokal dengan dependensi Python lengkap (PSAK 112, QR Code, Excel),
-    # aktifkan baris 'build: .' di bawah ini:
+    # Jika ingin melakukan build lokal dengan dependensi Python lengkap (PSAK 412, QR Code, Excel),
+    # aktifkan blok 'build:' di bawah ini dan nonaktifkan 'image:' di atas:
     # build:
     #   context: .
     #   dockerfile: Dockerfile
+    #   args:
+    #     ODOO_BASE_IMAGE: ${ODOO_IMAGE:-odoo:19.0}
     container_name: waqf_odoo_web
     restart: unless-stopped
     depends_on:
@@ -59,11 +66,21 @@ services:
       - odoo-web-data:/var/lib/odoo
       - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
       - ./extra-addons:/mnt/extra-addons
-      - ./waqf_core:/mnt/extra-addons/waqf_core
-      - ./l10n_id_waqf_psak112:/mnt/extra-addons/l10n_id_waqf_psak112
+      - ./waqf_core:/mnt/waqf-addons/waqf_core:ro
+      - ./l10n_id_waqf_psak112:/mnt/waqf-addons/l10n_id_waqf_psak112:ro
+      - ./waqf_distribution:/mnt/waqf-addons/waqf_distribution:ro
+      - ./waqf_asset_management:/mnt/waqf-addons/waqf_asset_management:ro
+      - ./waqf_cash:/mnt/waqf-addons/waqf_cash:ro
+      - ./waqf_property:/mnt/waqf-addons/waqf_property:ro
     expose:
       - "8069"
       - "8072"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8069/web/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
     networks:
       - waqf-network
 

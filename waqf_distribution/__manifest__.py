@@ -4,7 +4,7 @@
 {
     "name": "Penyaluran Manfaat Wakaf - Mauquf 'Alaih & Program Sosial",
     "summary": "Manajemen Mauquf 'Alaih, Program Penyaluran, Otomasi Beban PSAK 412, dan BAST Standar BWI",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Accounting/Localizations",
     "author": "Amal Produktif, Forum Wakaf Produktif (FWP), Asosiasi Nazhir Indonesia (ANI), Odoo Community Association (OCA)",
     "website": "https://amalproduktif.or.id, https://fwp.or.id, https://ani.or.id",
@@ -30,5 +30,8 @@
         "views/waqf_distribution_menus.xml",
         "report/waqf_distribution_template.xml",
         "report/waqf_distribution_reports.xml",
+    ],
+    "images": [
+        "static/description/icon.png",
     ],
 }

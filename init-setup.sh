@@ -95,9 +95,9 @@ echo -e "${BLUE}[3/5] Mengonfigurasi Variabel Lingkungan (.env)...${NC}"
 
 generate_password() {
     if command -v openssl &> /dev/null; then
-        openssl rand -base64 24 | tr -dc 'a-zA-Z0-9' | head -c 20
+        openssl rand -base64 48 | tr -dc 'a-zA-Z0-9' | cut -c1-20
     else
-        head /dev/urandom | tr -dc 'a-zA-Z0-9' | head -c 20
+        dd if=/dev/urandom bs=64 count=1 2>/dev/null | tr -dc 'a-zA-Z0-9' | cut -c1-20
     fi
 }
 
@@ -136,6 +136,8 @@ echo -e "${BLUE}[4/5] Mensinkronkan Konfigurasi Odoo (config/odoo.conf)...${NC}"
 
 # Baca nilai aktual dari .env
 CURRENT_ADMIN_PASS=$(grep -E '^ADMIN_PASSWORD=' "$ENV_FILE" | cut -d '=' -f2-)
+CURRENT_LIST_DB=$(grep -E '^LIST_DB=' "$ENV_FILE" | cut -d '=' -f2- || true)
+CURRENT_LIST_DB="${CURRENT_LIST_DB:-True}"
 CURRENT_WORKERS=$(grep -E '^ODOO_WORKERS=' "$ENV_FILE" | cut -d '=' -f2- || echo "4")
 CURRENT_LIMIT_SOFT=$(grep -E '^ODOO_LIMIT_MEMORY_SOFT=' "$ENV_FILE" | cut -d '=' -f2- || echo "2147483648")
 CURRENT_LIMIT_HARD=$(grep -E '^ODOO_LIMIT_MEMORY_HARD=' "$ENV_FILE" | cut -d '=' -f2- || echo "2684354560")
@@ -144,6 +146,7 @@ CURRENT_TIME_REAL=$(grep -E '^ODOO_LIMIT_TIME_REAL=' "$ENV_FILE" | cut -d '=' -f
 
 if [[ -f "config/odoo.conf.template" ]]; then
     sed -e "s|\${ADMIN_PASSWORD}|${CURRENT_ADMIN_PASS}|g" \
+        -e "s|\${LIST_DB}|${CURRENT_LIST_DB}|g" \
         -e "s|\${ODOO_WORKERS}|${CURRENT_WORKERS}|g" \
         -e "s|\${ODOO_LIMIT_MEMORY_SOFT}|${CURRENT_LIMIT_SOFT}|g" \
         -e "s|\${ODOO_LIMIT_MEMORY_HARD}|${CURRENT_LIMIT_HARD}|g" \
@@ -166,8 +169,9 @@ mkdir -p ./config
 # Odoo container runs as user 'odoo' (UID 101 biasanya di debian)
 # Memberikan izin baca/tulis agar container Odoo dapat membaca modul
 chmod -R 755 ./extra-addons
-chmod -R 755 ./waqf_core 2>/dev/null || true
-chmod -R 755 ./l10n_id_waqf_psak112 2>/dev/null || true
+for mod in waqf_core l10n_id_waqf_psak112 waqf_distribution waqf_asset_management waqf_cash waqf_property; do
+    chmod -R 755 "./${mod}" 2>/dev/null || true
+done
 chmod -R 755 ./scripts
 chmod -R 700 ./backups
 
@@ -195,4 +199,8 @@ echo ""
 echo -e "4. Akses melalui browser:"
 echo -e "   ${PURPLE}https://<domain-anda>/web/database/manager${NC}"
 echo -e "   Gunakan Master Password yang tersimpan di .env untuk membuat database pertama."
+echo ""
+echo -e "5. ${RED}[PENTING - KEAMANAN PRODUKSI]${NC} Setelah database pertama selesai dibuat,"
+echo -e "   kunci antarmuka pemilih database agar tidak terekspos ke publik:"
+echo -e "   ${GREEN}./scripts/lock-production.sh${NC}"
 echo ""

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_cash_yield_list" model="ir.ui.view">
+        <field name="name">waqf.cash.yield.list</field>
+        <field name="model">waqf.cash.yield</field>
+        <field name="arch" type="xml">
+            <list string="Kupon &amp; Bagi Hasil Wakaf Uang">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="placement_id"/>
+                <field name="amount" widget="monetary" sum="Total Bagi Hasil"/>
+                <field name="state" widget="badge"
+                       decoration-muted="state == 'draft'"
+                       decoration-success="state == 'posted'"
+                       decoration-danger="state == 'cancel'"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_cash_yield_form" model="ir.ui.view">
+        <field name="name">waqf.cash.yield.form</field>
+        <field name="model">waqf.cash.yield</field>
+        <field name="arch" type="xml">
+            <form string="Penerimaan Kupon / Bagi Hasil">
+                <header>
+                    <button name="action_post_yield" string="Posting Hasil Kelola (PSAK 412)"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'draft'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_cancel" string="Batalkan"
+                            type="object"
+                            invisible="state in ('posted', 'cancel')"/>
+                    <button name="action_draft" string="Kembalikan ke Draf"
+                            type="object"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-book"
+                                invisible="not move_id">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Entri Jurnal</span>
+                                <span class="o_stat_value">PSAK 412</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Penerimaan Hasil"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Sumber Portofolio">
+                            <field name="placement_id" readonly="state == 'posted'"/>
+                            <field name="date" readonly="state == 'posted'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Nilai &amp; Akuntansi">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" widget="monetary" readonly="state == 'posted'"/>
+                            <field name="journal_id" readonly="state == 'posted'"/>
+                            <field name="revenue_account_id" readonly="state == 'posted'"/>
+                            <field name="move_id" invisible="not move_id"/>
+                        </group>
+                    </group>
+
+                    <group string="Catatan Bagi Hasil">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_waqf_cash_yield_search" model="ir.ui.view">
+        <field name="name">waqf.cash.yield.search</field>
+        <field name="model">waqf.cash.yield</field>
+        <field name="arch" type="xml">
+            <search string="Cari Bagi Hasil Wakaf Uang">
+                <field name="name"/>
+                <field name="placement_id"/>
+                <filter string="Draf" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Diposting" name="filter_posted" domain="[('state', '=', 'posted')]"/>
+                <group name="group_by">
+                    <filter string="Portofolio" name="group_placement" context="{'group_by': 'placement_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Bulan" name="group_date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_waqf_cash_yield" model="ir.actions.act_window">
+        <field name="name">Kupon &amp; Bagi Hasil</field>
+        <field name="res_model">waqf.cash.yield</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_waqf_cash_yield_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Catat Penerimaan Bagi Hasil Wakaf Uang
+            </p>
+            <p>
+                Setiap kupon CWLS atau bagi hasil Deposito Mudharabah otomatis diakui sebagai Hasil Pengelolaan Wakaf (Aset Neto Tidak Terikat).
+            </p>
+        </field>
+    </record>
+</odoo>

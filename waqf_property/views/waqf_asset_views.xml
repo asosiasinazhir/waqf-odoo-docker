@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_asset_form_property" model="ir.ui.view">
+        <field name="name">waqf.asset.form.property</field>
+        <field name="model">waqf.asset</field>
+        <field name="inherit_id" ref="waqf_asset_management.view_waqf_asset_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_leases"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-file-contract">
+                    <field string="Kontrak Sewa" name="lease_count" widget="statinfo"/>
+                </button>
+                <button name="action_view_maintenances"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-cogs">
+                    <field string="Pemeliharaan" name="maintenance_count" widget="statinfo"/>
+                </button>
+            </div>
+            <notebook position="inside">
+                <page string="Kinerja Properti Produktif" name="property_performance">
+                    <group>
+                        <group>
+                            <field name="total_property_revenue" widget="monetary"/>
+                        </group>
+                        <group>
+                            <field name="total_maintenance_cost" widget="monetary"/>
+                        </group>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

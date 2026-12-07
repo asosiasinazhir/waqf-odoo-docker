@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_cash_receipt_list" model="ir.ui.view">
+        <field name="name">waqf.cash.receipt.list</field>
+        <field name="model">waqf.cash.receipt</field>
+        <field name="arch" type="xml">
+            <list string="Penerimaan Wakaf Uang (SWU)">
+                <field name="name"/>
+                <field name="swu_number"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="waqf_nature"/>
+                <field name="lks_pwu_name"/>
+                <field name="amount_gross" widget="monetary" sum="Total Bruto"/>
+                <field name="mdr_fee_amount" widget="monetary"/>
+                <field name="amount_net_received" widget="monetary" sum="Total Masuk"/>
+                <field name="principal_utuh_verified" widget="boolean_toggle"/>
+                <field name="state" widget="badge"
+                       decoration-muted="state == 'draft'"
+                       decoration-info="state == 'verified'"
+                       decoration-success="state == 'confirmed'"
+                       decoration-warning="state == 'matured_returned'"
+                       decoration-danger="state == 'cancel'"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_cash_receipt_form" model="ir.ui.view">
+        <field name="name">waqf.cash.receipt.form</field>
+        <field name="model">waqf.cash.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Sertifikat Wakaf Uang (SWU)">
+                <header>
+                    <button name="action_verify" string="Verifikasi LKS-PWU"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_confirm" string="Konfirmasi &amp; Posting PSAK 412"
+                            type="object" class="oe_highlight"
+                            invisible="state not in ('draft', 'verified')"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_return_principal" string="Kembalikan Pokok Temporer"
+                            type="object" class="btn-warning"
+                            invisible="state != 'confirmed' or waqf_nature != 'temporary'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_cancel" string="Batalkan"
+                            type="object"
+                            invisible="state in ('confirmed', 'matured_returned', 'cancel')"/>
+                    <button name="action_draft" string="Kembalikan ke Draf"
+                            type="object"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,verified,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-book"
+                                invisible="not move_id">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Entri Jurnal</span>
+                                <span class="o_stat_value">PSAK 412</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Pokok Utuh 100%" bg_color="text-bg-success"
+                            invisible="state != 'confirmed'"/>
+                    <widget name="web_ribbon" title="Dikembalikan" bg_color="text-bg-warning"
+                            invisible="state != 'matured_returned'"/>
+
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Registrasi SWU"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Identitas Akad &amp; Wakif">
+                            <field name="swu_number" placeholder="Nomor SWU resmi LKS-PWU"/>
+                            <field name="date" readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="partner_id" readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="pledge_id" readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="lks_pwu_name" placeholder="Contoh: Bank Syariah Indonesia (BSI)"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Sifat &amp; Keutuhan Pokok 100%">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="waqf_nature" widget="radio" options="{'horizontal': true}"
+                                   readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="period_years" invisible="waqf_nature != 'temporary'"
+                                   required="waqf_nature == 'temporary'"
+                                   readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="maturity_date" invisible="waqf_nature != 'temporary'"
+                                   readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="journal_id" readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="amount_gross" widget="monetary"
+                                   readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="mdr_fee_amount" widget="monetary"
+                                   readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="mdr_subsidy_account_id"
+                                   invisible="mdr_fee_amount == 0"
+                                   required="mdr_fee_amount &gt; 0"
+                                   readonly="state in ('confirmed', 'matured_returned')"/>
+                            <field name="amount_net_received" widget="monetary"/>
+                            <field name="principal_utuh_verified" widget="boolean"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Catatan &amp; Jurnal" name="notes_tab">
+                            <group>
+                                <field name="move_id" invisible="not move_id"/>
+                                <field name="return_move_id" invisible="not return_move_id"/>
+                            </group>
+                            <field name="notes" placeholder="Catatan akad SWU, mutasi LKS-PWU, atau detail rekonsiliasi payment gateway..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_waqf_cash_receipt_search" model="ir.ui.view">
+        <field name="name">waqf.cash.receipt.search</field>
+        <field name="model">waqf.cash.receipt</field>
+        <field name="arch" type="xml">
+            <search string="Cari Penerimaan Wakaf Uang">
+                <field name="name" string="Nomor / SWU"
+                       filter_domain="['|', ('name', 'ilike', self), ('swu_number', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="lks_pwu_name"/>
+                <filter string="Draf" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Terkonfirmasi" name="filter_confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <separator/>
+                <filter string="Abadi (Permanen)" name="filter_perpetual" domain="[('waqf_nature', '=', 'perpetual')]"/>
+                <filter string="Berjangka (Temporer)" name="filter_temporary" domain="[('waqf_nature', '=', 'temporary')]"/>
+                <group name="group_by">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Sifat Wakaf" name="group_nature" context="{'group_by': 'waqf_nature'}"/>
+                    <filter string="Wakif" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Bulan" name="group_date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_waqf_cash_receipt" model="ir.actions.act_window">
+        <field name="name">Penerimaan Wakaf Uang (SWU)</field>
+        <field name="res_model">waqf.cash.receipt</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_waqf_cash_receipt_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Catat Sertifikat Wakaf Uang (SWU) Baru
+            </p>
+            <p>
+                Rekam penerimaan wakaf uang melalui LKS-PWU dengan penjaminan keutuhan pokok 100% dan subsidi otomatis biaya MDR payment gateway.
+            </p>
+        </field>
+    </record>
+</odoo>

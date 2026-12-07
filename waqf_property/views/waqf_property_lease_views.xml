@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waqf_property_lease_list" model="ir.ui.view">
+        <field name="name">waqf.property.lease.list</field>
+        <field name="model">waqf.property.lease</field>
+        <field name="arch" type="xml">
+            <list string="Kontrak Sewa &amp; Ijarah Properti Wakaf">
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="tenant_id"/>
+                <field name="contract_type"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="rent_amount" widget="monetary"/>
+                <field name="total_collected" widget="monetary" sum="Total Tertagih"/>
+                <field name="state" widget="badge"
+                       decoration-muted="state == 'draft'"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'expired'"
+                       decoration-danger="state in ('terminated', 'cancel')"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_waqf_property_lease_form" model="ir.ui.view">
+        <field name="name">waqf.property.lease.form</field>
+        <field name="model">waqf.property.lease</field>
+        <field name="arch" type="xml">
+            <form string="Kontrak Sewa / Ijarah Properti Wakaf">
+                <header>
+                    <button name="action_activate" string="Aktifkan Kontrak"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'draft'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_generate_billing" string="Terbitkan Tagihan Sewa"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'active'"/>
+                    <button name="action_expire" string="Tandai Berakhir"
+                            type="object"
+                            invisible="state != 'active'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_terminate" string="Hentikan Kontrak"
+                            type="object"
+                            invisible="state != 'active'"
+                            groups="waqf_core.group_waqf_manager"/>
+                    <button name="action_cancel" string="Batalkan"
+                            type="object"
+                            invisible="state != 'draft'"/>
+                    <button name="action_draft" string="Kembalikan ke Draf"
+                            type="object"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,active,expired"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_billings"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o">
+                            <field string="Tagihan" name="billing_count" widget="statinfo"/>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Kontrak Aktif" bg_color="text-bg-success"
+                            invisible="state != 'active'"/>
+                    <widget name="web_ribbon" title="Berakhir" bg_color="text-bg-secondary"
+                            invisible="state != 'expired'"/>
+
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Kontrak"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Objek Properti &amp; Mitra">
+                            <field name="asset_id" readonly="state != 'draft'"/>
+                            <field name="tenant_id" readonly="state != 'draft'"/>
+                            <field name="contract_type" readonly="state != 'draft'"/>
+                            <field name="contract_number"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Jangka Waktu &amp; Nilai Sewa">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_end"/>
+                            <field name="payment_schedule"/>
+                            <field name="rent_amount" widget="monetary" readonly="state != 'draft'"/>
+                            <field name="security_deposit" widget="monetary"/>
+                            <field name="total_billed" widget="monetary"/>
+                            <field name="total_collected" widget="monetary"/>
+                            <field name="journal_id"/>
+                            <field name="revenue_account_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Tagihan Sewa" name="billings_tab">
+                            <field name="billing_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="period_label"/>
+                                    <field name="date_due"/>
+                                    <field name="date_paid"/>
+                                    <field name="amount" widget="monetary" sum="Total"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Klausul Syariah &amp; Catatan" name="notes_tab">
+                            <field name="notes" placeholder="Catatan akad Ijarah, syarat penggunaan aset halal, ketentuan perpanjangan..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_waqf_property_lease_search" model="ir.ui.view">
+        <field name="name">waqf.property.lease.search</field>
+        <field name="model">waqf.property.lease</field>
+        <field name="arch" type="xml">
+            <search string="Cari Kontrak Sewa Properti">
+                <field name="name" string="Nomor / No Perjanjian"
+                       filter_domain="['|', ('name', 'ilike', self), ('contract_number', 'ilike', self)]"/>
+                <field name="asset_id"/>
+                <field name="tenant_id"/>
+                <filter string="Draf" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Aktif" name="filter_active" domain="[('state', '=', 'active')]"/>
+                <filter string="Berakhir" name="filter_expired" domain="[('state', '=', 'expired')]"/>
+                <group name="group_by">
+                    <filter string="Aset Wakaf" name="group_asset" context="{'group_by': 'asset_id'}"/>
+                    <filter string="Jenis Akad" name="group_contract" context="{'group_by': 'contract_type'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_waqf_property_lease" model="ir.actions.act_window">
+        <field name="name">Kontrak Sewa &amp; Ijarah</field>
+        <field name="res_model">waqf.property.lease</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_waqf_property_lease_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat Kontrak Sewa / Ijarah Properti Wakaf
+            </p>
+            <p>
+                Kelola pemanfaatan komersial aset wakaf produktif (ruko, lahan, gedung) sesuai akad syariah dan pengakuan PSAK 412.
+            </p>
+        </field>
+    </record>
+</odoo>

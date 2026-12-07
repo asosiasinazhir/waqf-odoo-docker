@@ -42,6 +42,7 @@
                            statusbar_visible="draft,verified_legal,approved_nazhir,issued"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box"/>
                     <widget name="web_ribbon" title="AIW Terbit" bg_color="text-bg-success" invisible="state != 'issued'"/>
                     <widget name="web_ribbon" title="Dibatalkan" bg_color="text-bg-danger" invisible="state != 'cancel'"/>
 
@@ -234,7 +235,7 @@
                 <filter string="Wakaf Uang" name="filter_cash" domain="[('waqf_category', '=', 'movable_cash')]"/>
                 <filter string="Aset Tidak Bergerak (Tanah/Gedung)" name="filter_immovable" domain="[('waqf_category', '=', 'immovable')]"/>
 
-                <group expand="0" string="Kelompokkan Berdasarkan">
+                <group name="group_by">
                     <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Wakif" name="group_partner" context="{'group_by': 'partner_id'}"/>
                     <filter string="Jenis Harta Wakaf" name="group_type" context="{'group_by': 'waqf_type_id'}"/>

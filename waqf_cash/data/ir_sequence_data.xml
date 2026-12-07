@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_waqf_cash_receipt" model="ir.sequence">
+        <field name="name">Nomor Sertifikat Wakaf Uang (SWU)</field>
+        <field name="code">waqf.cash.receipt</field>
+        <field name="prefix">SWU/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_waqf_cash_placement" model="ir.sequence">
+        <field name="name">Nomor Penempatan Investasi Syariah Wakaf</field>
+        <field name="code">waqf.cash.placement</field>
+        <field name="prefix">INV-WQF/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_waqf_cash_yield" model="ir.sequence">
+        <field name="name">Nomor Kupon &amp; Bagi Hasil Wakaf</field>
+        <field name="code">waqf.cash.yield</field>
+        <field name="prefix">YLD-WQF/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_waqf_cash_root"
+              name="Wakaf Uang (LKS-PWU)"
+              parent="waqf_core.menu_waqf_root"
+              sequence="25"/>
+
+    <menuitem id="menu_waqf_cash_receipt"
+              name="Sertifikat Wakaf Uang (SWU)"
+              parent="menu_waqf_cash_root"
+              action="action_waqf_cash_receipt"
+              sequence="10"/>
+
+    <menuitem id="menu_waqf_cash_placement"
+              name="Portofolio Investasi Syariah"
+              parent="menu_waqf_cash_root"
+              action="action_waqf_cash_placement"
+              sequence="20"/>
+
+    <menuitem id="menu_waqf_cash_yield"
+              name="Kupon &amp; Bagi Hasil"
+              parent="menu_waqf_cash_root"
+              action="action_waqf_cash_yield"
+              sequence="30"/>
+</odoo>

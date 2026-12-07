@@ -5,3 +5,4 @@ from . import account_account
 from . import account_move
 from . import nazhir_share
 from . import psak112_report_wizard
+from . import waqf_pledge

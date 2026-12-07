@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="waqf_cash_receipt_comp_rule" model="ir.rule">
+        <field name="name">Waqf Cash Receipt Multi-Company</field>
+        <field name="model_id" ref="model_waqf_cash_receipt"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="waqf_cash_placement_comp_rule" model="ir.rule">
+        <field name="name">Waqf Cash Placement Multi-Company</field>
+        <field name="model_id" ref="model_waqf_cash_placement"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="waqf_cash_yield_comp_rule" model="ir.rule">
+        <field name="name">Waqf Cash Yield Multi-Company</field>
+        <field name="model_id" ref="model_waqf_cash_yield"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
